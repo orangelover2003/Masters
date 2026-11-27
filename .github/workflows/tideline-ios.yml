@@ -1,0 +1,38 @@
+name: Tideline iOS build
+
+on:
+  push:
+    paths:
+      - "Tideline/**"
+      - ".github/workflows/tideline-ios.yml"
+  pull_request:
+    paths:
+      - "Tideline/**"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show Xcode
+        run: xcodebuild -version
+      - name: Build for the iOS Simulator
+        working-directory: Tideline
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project Tideline.xcodeproj \
+            -target Tideline \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO \
+            build 2>&1 | tee build.log | grep -E "error:|warning: .*(deprecated|unused)|BUILD (SUCCEEDED|FAILED)" || true
+          grep -q "BUILD SUCCEEDED" build.log
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: Tideline/build.log
