@@ -11,10 +11,23 @@
 		7D1E00000000000000000010 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		7D1E00000000000000000011 /* Exceptions for "Tideline.swiftpm" folder in "Tideline" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Package.swift,
+			);
+			target = 7D1E00000000000000000006 /* Tideline */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		7D1E00000000000000000002 /* Tideline */ = {
+		7D1E00000000000000000002 /* Tideline.swiftpm */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Tideline;
+			exceptions = (
+				7D1E00000000000000000011 /* Exceptions for "Tideline.swiftpm" folder in "Tideline" target */,
+			);
+			path = Tideline.swiftpm;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -34,7 +47,7 @@
 			isa = PBXGroup;
 			children = (
 				7D1E00000000000000000010 /* Info.plist */,
-				7D1E00000000000000000002 /* Tideline */,
+				7D1E00000000000000000002 /* Tideline.swiftpm */,
 				7D1E00000000000000000005 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -63,7 +76,7 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				7D1E00000000000000000002 /* Tideline */,
+				7D1E00000000000000000002 /* Tideline.swiftpm */,
 			);
 			name = Tideline;
 			packageProductDependencies = (

@@ -14,13 +14,13 @@ final class SoundBoard {
     init() {
         Self.configureSession()
         for cue in Cue.allCases {
-            if let url = Bundle.main.url(forResource: cue.rawValue, withExtension: "wav"),
+            if let url = AppResources.url(cue.rawValue, "wav"),
                let p = try? AVAudioPlayer(contentsOf: url) {
                 p.prepareToPlay()
                 players[cue] = p
             }
         }
-        if let url = Bundle.main.url(forResource: "sea", withExtension: "wav"), let p = try? AVAudioPlayer(contentsOf: url) {
+        if let url = AppResources.url("sea", "wav"), let p = try? AVAudioPlayer(contentsOf: url) {
             p.numberOfLoops = -1
             p.volume = 0
             p.prepareToPlay()

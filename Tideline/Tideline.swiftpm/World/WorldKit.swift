@@ -104,7 +104,7 @@ enum WorldTextures {
         (0.25, UIColor(red: 1.0, green: 0.82, blue: 0.50, alpha: 0.45)),
         (1.0, UIColor(red: 0.0, green: 0.0, blue: 0.0, alpha: 0.0))])
 
-    static let sky: UIImage? = Bundle.main.path(forResource: "sky", ofType: "jpg").flatMap(UIImage.init(contentsOfFile:))
+    static let sky: UIImage? = AppResources.url("sky", "jpg").flatMap { UIImage(contentsOfFile: $0.path) }
 
     static func radial(size: CGFloat, stops: [(CGFloat, CGFloat)]) -> UIImage {
         UIGraphicsImageRenderer(size: CGSize(width: size, height: size)).image { ctx in

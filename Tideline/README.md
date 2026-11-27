@@ -4,7 +4,16 @@ A voice-led companion that walks an older person through their whole life, one g
 
 This is a native SwiftUI + SceneKit app (iPad first, works on iPhone), built from the *Tideline — product plan*.
 
-## Running it
+## Running it on an iPad (no Mac needed)
+
+1. Install **Swift Playgrounds** from the App Store (free). Your iPad needs iPadOS 17 or later.
+2. Get the `Tideline.swiftpm` folder into the Files app (download the repo as a ZIP and tap it to unzip, or save the zip shared with you).
+3. Tap `Tideline.swiftpm` — it opens in Swift Playgrounds. Press **Run** (▶︎), and allow the microphone and speech recognition when asked.
+4. Tap **Try a sample voyage**.
+
+In Swift Playgrounds the orb is drawn with SwiftUI rather than the Metal shader (Playgrounds can't compile `.metal` files); everything else is the same.
+
+## Running it on a Mac
 
 1. Open `Tideline/Tideline.xcodeproj` in **Xcode 16 or later**.
 2. Choose an iPad simulator (or your own device) and press **Run**. For a device, pick your team under *Signing & Capabilities*.
@@ -59,7 +68,8 @@ Stories, recordings and photos are stored in Application Support with iOS comple
 Tideline/
   Tideline.xcodeproj        Xcode 16 project (folder-synchronised: new files are picked up automatically)
   Info.plist                Launch screen colour
-  Tideline/
+  Tideline.swiftpm/          The app itself: a Swift Playgrounds package, also used by the Xcode project
+    Package.swift
     TidelineApp.swift
     App/            AppModel (screens & flow), TideSession (one conversation)
     Model/          Islands, LifeJournal & storage, the sample voyage

@@ -30,9 +30,37 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             build 2>&1 | tee build.log | grep -E "error:|warning: .*(deprecated|unused)|BUILD (SUCCEEDED|FAILED)" || true
           grep -q "BUILD SUCCEEDED" build.log
+      - name: Show errors
+        if: failure()
+        working-directory: Tideline
+        run: grep -B2 -A6 "error:" build.log | head -200 || true
       - name: Upload build log
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: build-log
           path: Tideline/build.log
+
+  playgrounds:
+    name: Swift Playgrounds package
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: List schemes
+        working-directory: Tideline/Tideline.swiftpm
+        run: xcodebuild -list || true
+      - name: Build the app package for the iOS Simulator
+        working-directory: Tideline/Tideline.swiftpm
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -scheme Tideline \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            build 2>&1 | tee ../playgrounds.log | grep -E "error:|BUILD (SUCCEEDED|FAILED)" || true
+          grep -q "BUILD SUCCEEDED" ../playgrounds.log
+      - name: Show errors
+        if: failure()
+        working-directory: Tideline
+        run: grep -B2 -A6 "error:" playgrounds.log | head -200 || true

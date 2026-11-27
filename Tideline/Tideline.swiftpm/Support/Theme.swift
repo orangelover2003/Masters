@@ -51,7 +51,7 @@ enum TFont {
 
     static func registerBundledFonts() {
         for name in ["AtkinsonHyperlegible-Regular", "AtkinsonHyperlegible-Bold", "AtkinsonHyperlegible-Italic"] {
-            guard let url = Bundle.main.url(forResource: name, withExtension: "ttf") else { continue }
+            guard let url = AppResources.url(name, "ttf") else { continue }
             CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
         }
     }
